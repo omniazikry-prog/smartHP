@@ -1,0 +1,1736 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1278</width>
+    <height>740</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Hospital Management System</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow, QWidget#centralwidget, QWidget#dashboardPage, QWidget#patientsPage, QWidget#doctorsPage, QWidget#appointmentsPage, QWidget#emergencyPage, QWidget#queuePage {
+    background-color: #F5F8FC;
+    font-family: &quot;Segoe UI&quot;, Arial, sans-serif;
+}
+QFrame#sidebarFrame {
+    background-color: #EEF3F9;
+    border-right: 1px solid #DCE5F0;
+}
+QLabel#hospitalTitle {
+    color: #162E4D;
+    font-size: 20px;
+    font-weight: 800;
+}
+QPushButton.navBtn {
+    background-color: #E3EAF3;
+    color: #1F2E40;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 16px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+}
+QPushButton.navBtn:hover {
+    background-color: #D5E0EE;
+}
+QPushButton.navBtn:checked {
+    background-color: #294A78;
+    color: #FFFFFF;
+}
+QLabel#lblPageTitle, QLabel#lblPatientsTitle, QLabel#lblDoctorsTitle, QLabel#lblAppointmentsTitle, QLabel#lblEmergencyTitle, QLabel#lblQueueTitle {
+    color: #162E4D;
+    font-size: 30px;
+    font-weight: 800;
+}
+QLabel#lblSubtitle, QLabel#lblPatientsSubtitle, QLabel#lblDoctorsSubtitle, QLabel#lblAppointmentsSubtitle, QLabel#lblEmergencySubtitle, QLabel#lblQueueSubtitle {
+    color: #586D88;
+    font-size: 14px;
+}
+QFrame#cardPatients, QFrame#cardDoctors, QFrame#cardAppointments, QFrame#cardDoctorStat1, QFrame#cardDoctorStat2, QFrame#cardApptStat1, QFrame#cardApptStat2, QFrame#cardQueueStat1, QFrame#cardQueueStat2 {
+    background-color: #E8F1FA;
+    border: 1px solid #D6E4F5;
+    border-radius: 16px;
+}
+QFrame#cardEmergency, QFrame#cardEmergStat1 {
+    background-color: #FCEAEB;
+    border: 1px solid #F6D5D8;
+    border-radius: 16px;
+}
+QFrame#recentCard, QFrame#patientsTableCard, QFrame#patientsToolbarCard, QFrame#doctorsTableCard, QFrame#doctorsToolbarCard, QFrame#appointmentsTableCard, QFrame#appointmentsToolbarCard, QFrame#emergencyTableCard, QFrame#emergencyToolbarCard, QFrame#queueTableCard, QFrame#queueToolbarCard {
+    background-color: #FFFFFF;
+    border: 1px solid #E4EBF3;
+    border-radius: 16px;
+}
+QFrame#artCard {
+    background-color: #E7F0FA;
+    border: 1px solid #D6E3F2;
+    border-radius: 16px;
+}
+QPushButton#btnViewAll, QPushButton#btnRefreshPatients, QPushButton#btnRefreshDoctors, QPushButton#btnRefreshAppt, QPushButton#btnRefreshEmerg, QPushButton#btnRefreshQueue {
+    background-color: #E1EEFC;
+    color: #2B6CB0;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-weight: 700;
+}
+QPushButton#btnViewAll:hover, QPushButton#btnRefreshPatients:hover, QPushButton#btnRefreshDoctors:hover, QPushButton#btnRefreshAppt:hover, QPushButton#btnRefreshEmerg:hover, QPushButton#btnRefreshQueue:hover {
+    background-color: #CFE3FA;
+}
+QPushButton#btnAddPatient, QPushButton#btnAddDoctor, QPushButton#btnAddAppt, QPushButton#btnAddEmergency, QPushButton#btnAddToQueue {
+    background-color: #294A78;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-weight: 700;
+}
+QPushButton#btnAddPatient:hover, QPushButton#btnAddDoctor:hover, QPushButton#btnAddAppt:hover, QPushButton#btnAddEmergency:hover, QPushButton#btnAddToQueue:hover {
+    background-color: #1E385C;
+}
+QPushButton#btnDeletePatient, QPushButton#btnDeleteDoctor, QPushButton#btnCancelAppt {
+    background-color: #FCEAEB;
+    color: #B42318;
+    border: 1px solid #F6D5D8;
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-weight: 700;
+}
+QPushButton#btnDeletePatient:hover, QPushButton#btnDeleteDoctor:hover, QPushButton#btnCancelAppt:hover {
+    background-color: #F8D7DA;
+}
+QPushButton#btnTreatNextEmerg, QPushButton#btnCallNextQueue {
+    background-color: #1F6FEB;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-weight: 700;
+}
+QPushButton#btnTreatNextEmerg:hover, QPushButton#btnCallNextQueue:hover {
+    background-color: #1754C2;
+}
+QLineEdit#txtSearchPatient, QLineEdit#txtSearchDoctor, QLineEdit#txtSearchAppt, QLineEdit#txtSearchEmerg, QLineEdit#txtSearchQueue {
+    background-color: #F5F8FC;
+    border: 1px solid #D6E4F5;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #162E4D;
+}
+QLineEdit#txtSearchPatient:focus, QLineEdit#txtSearchDoctor:focus, QLineEdit#txtSearchAppt:focus, QLineEdit#txtSearchEmerg:focus, QLineEdit#txtSearchQueue:focus {
+    border: 1px solid #294A78;
+    background-color: #FFFFFF;
+}
+QTableWidget {
+    background-color: #FFFFFF;
+    border: none;
+    font-size: 14px;
+    color: #1E293B;
+}
+QHeaderView::section {
+    background-color: #E4EBF2;
+    color: #1E293B;
+    font-weight: 700;
+    padding: 9px;
+    border: none;
+}
+QTableWidget::item {
+    padding: 8px;
+    border-bottom: 1px solid #EEF2F6;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="horizontalLayout_main" stretch="0,1">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="sidebarFrame">
+      <property name="minimumSize">
+       <size>
+        <width>235</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>235</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_sidebar">
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <property name="leftMargin">
+        <number>14</number>
+       </property>
+       <property name="topMargin">
+        <number>24</number>
+       </property>
+       <property name="rightMargin">
+        <number>14</number>
+       </property>
+       <property name="bottomMargin">
+        <number>18</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="hospitalTitle">
+         <property name="text">
+          <string>🏥  City Hospital</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnDashboard">
+         <property name="text">
+          <string>🏠  Dashboard</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="checked">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnPatients">
+         <property name="text">
+          <string>👥  Patients</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnDoctors">
+         <property name="text">
+          <string>🩺  Doctors</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnAppointments">
+         <property name="text">
+          <string>📅  Appointments</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnEmergency">
+         <property name="text">
+          <string>🚨  Emergency</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnQueue">
+         <property name="text">
+          <string>👥  Waiting Queue</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacer">
+         <property name="orientation">
+          <enum>Qt::Orientation::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnLogout">
+         <property name="text">
+          <string>↪  Logout</string>
+         </property>
+         <property name="flat">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="dashboardPage">
+       <layout class="QVBoxLayout" name="verticalLayout_dashboard" stretch="0,0,1">
+        <property name="spacing">
+         <number>18</number>
+        </property>
+        <property name="leftMargin">
+         <number>28</number>
+        </property>
+        <property name="topMargin">
+         <number>22</number>
+        </property>
+        <property name="rightMargin">
+         <number>28</number>
+        </property>
+        <property name="bottomMargin">
+         <number>22</number>
+        </property>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_header">
+          <item>
+           <layout class="QVBoxLayout" name="verticalLayout_titles">
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lblPageTitle">
+              <property name="text">
+               <string>Dashboard</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblSubtitle">
+              <property name="text">
+               <string>Welcome to Smart Hospital Management System</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>0</width>
+              <height>0</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblPulse">
+            <property name="styleSheet">
+             <string notr="true">color: #AFC9E8; font-size: 22px; font-weight: bold;</string>
+            </property>
+            <property name="text">
+             <string>───/\\/\\/─── ♡</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_cards">
+          <property name="spacing">
+           <number>16</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="cardPatients">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>105</height>
+             </size>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout_c1">
+             <item>
+              <widget class="QLabel" name="iconPatients">
+               <property name="styleSheet">
+                <string notr="true">font-size: 28px;</string>
+               </property>
+               <property name="text">
+                <string>👥</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QVBoxLayout" name="verticalLayout_c1">
+               <item>
+                <widget class="QLabel" name="lblPatientsCount">
+                 <property name="styleSheet">
+                  <string notr="true">color: #162E4D; font-size: 26px; font-weight: 800;</string>
+                 </property>
+                 <property name="text">
+                  <string>120</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblPatientsText">
+                 <property name="styleSheet">
+                  <string notr="true">color: #475B75; font-size: 14px;</string>
+                 </property>
+                 <property name="text">
+                  <string>Patients</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="cardDoctors">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>105</height>
+             </size>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout_c2">
+             <item>
+              <widget class="QLabel" name="iconDoctors">
+               <property name="styleSheet">
+                <string notr="true">font-size: 28px;</string>
+               </property>
+               <property name="text">
+                <string>🩺</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QVBoxLayout" name="verticalLayout_c2">
+               <item>
+                <widget class="QLabel" name="lblDoctorsCount">
+                 <property name="styleSheet">
+                  <string notr="true">color: #162E4D; font-size: 26px; font-weight: 800;</string>
+                 </property>
+                 <property name="text">
+                  <string>25</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblDoctorsText">
+                 <property name="styleSheet">
+                  <string notr="true">color: #475B75; font-size: 14px;</string>
+                 </property>
+                 <property name="text">
+                  <string>Doctors</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="cardAppointments">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>105</height>
+             </size>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout_c3">
+             <item>
+              <widget class="QLabel" name="iconAppointments">
+               <property name="styleSheet">
+                <string notr="true">font-size: 28px;</string>
+               </property>
+               <property name="text">
+                <string>📅</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QVBoxLayout" name="verticalLayout_c3">
+               <item>
+                <widget class="QLabel" name="lblAppointmentsCount">
+                 <property name="styleSheet">
+                  <string notr="true">color: #162E4D; font-size: 26px; font-weight: 800;</string>
+                 </property>
+                 <property name="text">
+                  <string>48</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblAppointmentsText">
+                 <property name="styleSheet">
+                  <string notr="true">color: #475B75; font-size: 14px;</string>
+                 </property>
+                 <property name="text">
+                  <string>Appointments</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="cardEmergency">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>105</height>
+             </size>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout_c4">
+             <item>
+              <widget class="QLabel" name="iconEmergency">
+               <property name="styleSheet">
+                <string notr="true">font-size: 28px;</string>
+               </property>
+               <property name="text">
+                <string>🚨</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QVBoxLayout" name="verticalLayout_c4">
+               <item>
+                <widget class="QLabel" name="lblEmergencyCount">
+                 <property name="styleSheet">
+                  <string notr="true">color: #162E4D; font-size: 26px; font-weight: 800;</string>
+                 </property>
+                 <property name="text">
+                  <string>12</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblEmergencyText">
+                 <property name="styleSheet">
+                  <string notr="true">color: #5E4B4E; font-size: 14px;</string>
+                 </property>
+                 <property name="text">
+                  <string>Emergency Cases</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_bottom" stretch="2,1">
+          <property name="spacing">
+           <number>18</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="recentCard">
+            <layout class="QVBoxLayout" name="verticalLayout_recent">
+             <item>
+              <layout class="QHBoxLayout" name="horizontalLayout_recentTop">
+               <item>
+                <widget class="QLabel" name="lblRecentTitle">
+                 <property name="styleSheet">
+                  <string notr="true">color: #162E4D; font-size: 17px; font-weight: 700;</string>
+                 </property>
+                 <property name="text">
+                  <string>🕒  Recent Patients</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="horizontalSpacer_2">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>0</width>
+                   <height>0</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btnViewAll">
+                 <property name="text">
+                  <string>View All  →</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QTableWidget" name="tableRecent">
+               <property name="rowCount">
+                <number>0</number>
+               </property>
+               <property name="columnCount">
+                <number>4</number>
+               </property>
+               <column>
+                <property name="text">
+                 <string>Patient ID</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Name</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Date</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Status</string>
+                </property>
+               </column>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="artCard">
+            <layout class="QVBoxLayout" name="verticalLayout_art">
+             <item>
+              <widget class="QLabel" name="lblHospitalArt">
+               <property name="styleSheet">
+                <string notr="true">color: #2B4C7E; font-size: 22px; font-weight: 800;</string>
+               </property>
+               <property name="text">
+                <string>🏥
+CITY HOSPITAL</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignmentFlag::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="patientsPage">
+       <layout class="QVBoxLayout" name="verticalLayout_patients" stretch="0,0,1">
+        <property name="spacing">
+         <number>18</number>
+        </property>
+        <property name="leftMargin">
+         <number>28</number>
+        </property>
+        <property name="topMargin">
+         <number>22</number>
+        </property>
+        <property name="rightMargin">
+         <number>28</number>
+        </property>
+        <property name="bottomMargin">
+         <number>22</number>
+        </property>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_patientsHeader">
+          <item>
+           <layout class="QVBoxLayout" name="verticalLayout_patientsTitles">
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lblPatientsTitle">
+              <property name="text">
+               <string>Patients</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblPatientsSubtitle">
+              <property name="text">
+               <string>Manage registered patients and records (Doubly Linked List)</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_patientsHeader">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>0</width>
+              <height>0</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnRefreshPatients">
+            <property name="text">
+             <string>↻  Refresh</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnDeletePatient">
+            <property name="text">
+             <string>🗑  Delete Selected</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnAddPatient">
+            <property name="text">
+             <string>＋  Add Patient</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QFrame" name="patientsToolbarCard">
+          <layout class="QHBoxLayout" name="horizontalLayout_patientsSearch">
+           <item>
+            <widget class="QLabel" name="lblSearchPatientIcon">
+             <property name="styleSheet">
+              <string notr="true">font-size: 16px; color: #586D88;</string>
+             </property>
+             <property name="text">
+              <string>🔍</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txtSearchPatient">
+             <property name="placeholderText">
+              <string>Search patient by ID, Name, or Status...</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QFrame" name="patientsTableCard">
+          <layout class="QVBoxLayout" name="verticalLayout_patientsTable">
+           <item>
+            <widget class="QTableWidget" name="tablePatients">
+             <property name="rowCount">
+              <number>0</number>
+             </property>
+             <property name="columnCount">
+              <number>5</number>
+             </property>
+             <column>
+              <property name="text">
+               <string>Patient ID</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Name</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Age</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Date</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Status</string>
+              </property>
+             </column>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="doctorsPage">
+       <layout class="QVBoxLayout" name="verticalLayout_doctors" stretch="0,0,0,1">
+        <property name="spacing">
+         <number>18</number>
+        </property>
+        <property name="leftMargin">
+         <number>28</number>
+        </property>
+        <property name="topMargin">
+         <number>22</number>
+        </property>
+        <property name="rightMargin">
+         <number>28</number>
+        </property>
+        <property name="bottomMargin">
+         <number>22</number>
+        </property>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_doctorsHeader">
+          <item>
+           <layout class="QVBoxLayout" name="verticalLayout_doctorsTitles">
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lblDoctorsTitle">
+              <property name="text">
+               <string>Doctors</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblDoctorsSubtitle">
+              <property name="text">
+               <string>Manage hospital physicians, specialties, and availability</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_doctorsHeader">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>0</width>
+              <height>0</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnRefreshDoctors">
+            <property name="text">
+             <string>↻  Refresh</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnDeleteDoctor">
+            <property name="text">
+             <string>🗑  Remove</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnAddDoctor">
+            <property name="text">
+             <string>＋  Add Doctor</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_doctorsStats">
+          <property name="spacing">
+           <number>16</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="cardDoctorStat1">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>90</height>
+             </size>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout_ds1">
+             <item>
+              <widget class="QLabel" name="lblDocStat1Icon">
+               <property name="styleSheet">
+                <string notr="true">font-size: 26px;</string>
+               </property>
+               <property name="text">
+                <string>🩺</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QVBoxLayout" name="verticalLayout_ds1">
+               <item>
+                <widget class="QLabel" name="lblTotalDoctorsCount">
+                 <property name="styleSheet">
+                  <string notr="true">color: #162E4D; font-size: 24px; font-weight: 800;</string>
+                 </property>
+                 <property name="text">
+                  <string>25</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblTotalDoctorsText">
+                 <property name="styleSheet">
+                  <string notr="true">color: #475B75; font-size: 13px;</string>
+                 </property>
+                 <property name="text">
+                  <string>Total Doctors</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="cardDoctorStat2">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>90</height>
+             </size>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout_ds2">
+             <item>
+              <widget class="QLabel" name="lblDocStat2Icon">
+               <property name="styleSheet">
+                <string notr="true">font-size: 26px;</string>
+               </property>
+               <property name="text">
+                <string>✅</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QVBoxLayout" name="verticalLayout_ds2">
+               <item>
+                <widget class="QLabel" name="lblAvailableDoctorsCount">
+                 <property name="styleSheet">
+                  <string notr="true">color: #162E4D; font-size: 24px; font-weight: 800;</string>
+                 </property>
+                 <property name="text">
+                  <string>18</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblAvailableDoctorsText">
+                 <property name="styleSheet">
+                  <string notr="true">color: #475B75; font-size: 13px;</string>
+                 </property>
+                 <property name="text">
+                  <string>Available Now</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QFrame" name="doctorsToolbarCard">
+          <layout class="QHBoxLayout" name="horizontalLayout_doctorsSearch">
+           <item>
+            <widget class="QLabel" name="lblSearchDoctorIcon">
+             <property name="styleSheet">
+              <string notr="true">font-size: 16px; color: #586D88;</string>
+             </property>
+             <property name="text">
+              <string>🔍</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txtSearchDoctor">
+             <property name="placeholderText">
+              <string>Search doctor by ID, Name, Specialty, or Status...</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QFrame" name="doctorsTableCard">
+          <layout class="QVBoxLayout" name="verticalLayout_doctorsTable">
+           <item>
+            <widget class="QTableWidget" name="tableDoctors">
+             <property name="rowCount">
+              <number>0</number>
+             </property>
+             <property name="columnCount">
+              <number>5</number>
+             </property>
+             <column>
+              <property name="text">
+               <string>Doctor ID</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Name</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Specialty</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Shift</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Status</string>
+              </property>
+             </column>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="appointmentsPage">
+       <layout class="QVBoxLayout" name="verticalLayout_appointments" stretch="0,0,0,1">
+        <property name="spacing">
+         <number>18</number>
+        </property>
+        <property name="leftMargin">
+         <number>28</number>
+        </property>
+        <property name="topMargin">
+         <number>22</number>
+        </property>
+        <property name="rightMargin">
+         <number>28</number>
+        </property>
+        <property name="bottomMargin">
+         <number>22</number>
+        </property>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_appointmentsHeader">
+          <item>
+           <layout class="QVBoxLayout" name="verticalLayout_appointmentsTitles">
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lblAppointmentsTitle">
+              <property name="text">
+               <string>Appointments</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblAppointmentsSubtitle">
+              <property name="text">
+               <string>Schedule and track patient clinic appointments</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_appointmentsHeader">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>0</width>
+              <height>0</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnRefreshAppt">
+            <property name="text">
+             <string>↻  Refresh</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnCancelAppt">
+            <property name="text">
+             <string>✖  Cancel Selected</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnAddAppt">
+            <property name="text">
+             <string>＋  Book Appointment</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_appointmentsStats">
+          <property name="spacing">
+           <number>16</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="cardApptStat1">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>90</height>
+             </size>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout_as1">
+             <item>
+              <widget class="QLabel" name="lblApptStat1Icon">
+               <property name="styleSheet">
+                <string notr="true">font-size: 26px;</string>
+               </property>
+               <property name="text">
+                <string>📅</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QVBoxLayout" name="verticalLayout_as1">
+               <item>
+                <widget class="QLabel" name="lblScheduledApptCount">
+                 <property name="styleSheet">
+                  <string notr="true">color: #162E4D; font-size: 24px; font-weight: 800;</string>
+                 </property>
+                 <property name="text">
+                  <string>48</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblScheduledApptText">
+                 <property name="styleSheet">
+                  <string notr="true">color: #475B75; font-size: 13px;</string>
+                 </property>
+                 <property name="text">
+                  <string>Scheduled Today</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="cardApptStat2">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>90</height>
+             </size>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout_as2">
+             <item>
+              <widget class="QLabel" name="lblApptStat2Icon">
+               <property name="styleSheet">
+                <string notr="true">font-size: 26px;</string>
+               </property>
+               <property name="text">
+                <string>🕒</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QVBoxLayout" name="verticalLayout_as2">
+               <item>
+                <widget class="QLabel" name="lblPendingApptCount">
+                 <property name="styleSheet">
+                  <string notr="true">color: #162E4D; font-size: 24px; font-weight: 800;</string>
+                 </property>
+                 <property name="text">
+                  <string>14</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblPendingApptText">
+                 <property name="styleSheet">
+                  <string notr="true">color: #475B75; font-size: 13px;</string>
+                 </property>
+                 <property name="text">
+                  <string>Pending Visits</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QFrame" name="appointmentsToolbarCard">
+          <layout class="QHBoxLayout" name="horizontalLayout_appointmentsSearch">
+           <item>
+            <widget class="QLabel" name="lblSearchApptIcon">
+             <property name="styleSheet">
+              <string notr="true">font-size: 16px; color: #586D88;</string>
+             </property>
+             <property name="text">
+              <string>🔍</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txtSearchAppt">
+             <property name="placeholderText">
+              <string>Search appointment by ID, Patient, Doctor, or Date...</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QFrame" name="appointmentsTableCard">
+          <layout class="QVBoxLayout" name="verticalLayout_appointmentsTable">
+           <item>
+            <widget class="QTableWidget" name="tableAppointments">
+             <property name="rowCount">
+              <number>0</number>
+             </property>
+             <property name="columnCount">
+              <number>6</number>
+             </property>
+             <column>
+              <property name="text">
+               <string>Appt ID</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Patient</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Doctor</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Date</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Time</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Status</string>
+              </property>
+             </column>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="emergencyPage">
+       <layout class="QVBoxLayout" name="verticalLayout_emergency" stretch="0,0,0,1">
+        <property name="spacing">
+         <number>18</number>
+        </property>
+        <property name="leftMargin">
+         <number>28</number>
+        </property>
+        <property name="topMargin">
+         <number>22</number>
+        </property>
+        <property name="rightMargin">
+         <number>28</number>
+        </property>
+        <property name="bottomMargin">
+         <number>22</number>
+        </property>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_emergencyHeader">
+          <item>
+           <layout class="QVBoxLayout" name="verticalLayout_emergencyTitles">
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lblEmergencyTitle">
+              <property name="text">
+               <string>Emergency</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblEmergencySubtitle">
+              <property name="text">
+               <string>Priority triage and critical cases (EmergencyPriorityQueue / Max-Heap)</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_emergencyHeader">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>0</width>
+              <height>0</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnRefreshEmerg">
+            <property name="text">
+             <string>↻  Refresh</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnTreatNextEmerg">
+            <property name="text">
+             <string>⚡  Treat Highest Priority</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnAddEmergency">
+            <property name="text">
+             <string>🚨  Add Emergency Case</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_emergencyStats">
+          <property name="spacing">
+           <number>16</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="cardEmergStat1">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>90</height>
+             </size>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout_es1">
+             <item>
+              <widget class="QLabel" name="lblEmergStat1Icon">
+               <property name="styleSheet">
+                <string notr="true">font-size: 26px;</string>
+               </property>
+               <property name="text">
+                <string>🚨</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QVBoxLayout" name="verticalLayout_es1">
+               <item>
+                <widget class="QLabel" name="lblActiveEmergCount">
+                 <property name="styleSheet">
+                  <string notr="true">color: #162E4D; font-size: 24px; font-weight: 800;</string>
+                 </property>
+                 <property name="text">
+                  <string>12</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblActiveEmergText">
+                 <property name="styleSheet">
+                  <string notr="true">color: #5E4B4E; font-size: 13px;</string>
+                 </property>
+                 <property name="text">
+                  <string>Active Emergency Cases</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QFrame" name="emergencyToolbarCard">
+          <layout class="QHBoxLayout" name="horizontalLayout_emergencySearch">
+           <item>
+            <widget class="QLabel" name="lblSearchEmergIcon">
+             <property name="styleSheet">
+              <string notr="true">font-size: 16px; color: #586D88;</string>
+             </property>
+             <property name="text">
+              <string>🔍</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txtSearchEmerg">
+             <property name="placeholderText">
+              <string>Search emergency case by ID, Patient, or Condition...</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QFrame" name="emergencyTableCard">
+          <layout class="QVBoxLayout" name="verticalLayout_emergencyTable">
+           <item>
+            <widget class="QTableWidget" name="tableEmergency">
+             <property name="rowCount">
+              <number>0</number>
+             </property>
+             <property name="columnCount">
+              <number>4</number>
+             </property>
+             <column>
+              <property name="text">
+               <string>Priority</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Case ID</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Patient</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Condition</string>
+              </property>
+             </column>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="queuePage">
+       <layout class="QVBoxLayout" name="verticalLayout_queue" stretch="0,0,0,1">
+        <property name="spacing">
+         <number>18</number>
+        </property>
+        <property name="leftMargin">
+         <number>28</number>
+        </property>
+        <property name="topMargin">
+         <number>22</number>
+        </property>
+        <property name="rightMargin">
+         <number>28</number>
+        </property>
+        <property name="bottomMargin">
+         <number>22</number>
+        </property>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_queueHeader">
+          <item>
+           <layout class="QVBoxLayout" name="verticalLayout_queueTitles">
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lblQueueTitle">
+              <property name="text">
+               <string>Waiting Queue</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblQueueSubtitle">
+              <property name="text">
+               <string>First-In First-Out patient check-in queue (AppointmentsQueue / FIFO)</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_queueHeader">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>0</width>
+              <height>0</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnRefreshQueue">
+            <property name="text">
+             <string>↻  Refresh</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnCallNextQueue">
+            <property name="text">
+             <string>📢  Call Next Patient</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnAddToQueue">
+            <property name="text">
+             <string>＋  Enqueue Patient</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_queueStats">
+          <property name="spacing">
+           <number>16</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="cardQueueStat1">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>90</height>
+             </size>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout_qs1">
+             <item>
+              <widget class="QLabel" name="lblQueueStat1Icon">
+               <property name="styleSheet">
+                <string notr="true">font-size: 26px;</string>
+               </property>
+               <property name="text">
+                <string>👥</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QVBoxLayout" name="verticalLayout_qs1">
+               <item>
+                <widget class="QLabel" name="lblWaitingCount">
+                 <property name="styleSheet">
+                  <string notr="true">color: #162E4D; font-size: 24px; font-weight: 800;</string>
+                 </property>
+                 <property name="text">
+                  <string>9</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblWaitingText">
+                 <property name="styleSheet">
+                  <string notr="true">color: #475B75; font-size: 13px;</string>
+                 </property>
+                 <property name="text">
+                  <string>Patients in Queue</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="cardQueueStat2">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>90</height>
+             </size>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout_qs2">
+             <item>
+              <widget class="QLabel" name="lblQueueStat2Icon">
+               <property name="styleSheet">
+                <string notr="true">font-size: 26px;</string>
+               </property>
+               <property name="text">
+                <string>🩺</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QVBoxLayout" name="verticalLayout_qs2">
+               <item>
+                <widget class="QLabel" name="lblNextInLineValue">
+                 <property name="styleSheet">
+                  <string notr="true">color: #162E4D; font-size: 20px; font-weight: 800;</string>
+                 </property>
+                 <property name="text">
+                  <string>Omar Ali (P002)</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblNextInLineText">
+                 <property name="styleSheet">
+                  <string notr="true">color: #475B75; font-size: 13px;</string>
+                 </property>
+                 <property name="text">
+                  <string>Next in Line</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QFrame" name="queueToolbarCard">
+          <layout class="QHBoxLayout" name="horizontalLayout_queueSearch">
+           <item>
+            <widget class="QLabel" name="lblSearchQueueIcon">
+             <property name="styleSheet">
+              <string notr="true">font-size: 16px; color: #586D88;</string>
+             </property>
+             <property name="text">
+              <string>🔍</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txtSearchQueue">
+             <property name="placeholderText">
+              <string>Search waiting queue by Ticket, ID, Name, or Department...</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QFrame" name="queueTableCard">
+          <layout class="QVBoxLayout" name="verticalLayout_queueTable">
+           <item>
+            <widget class="QTableWidget" name="tableQueue">
+             <property name="rowCount">
+              <number>0</number>
+             </property>
+             <property name="columnCount">
+              <number>4</number>
+             </property>
+             <column>
+              <property name="text">
+               <string>Ticket #</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Patient ID</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Name</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Department</string>
+              </property>
+             </column>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/images">
+        <file>imeges/icon-hospital.jpeg</file>
+    </qresource>
+</RCC>
